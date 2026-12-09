@@ -48,6 +48,9 @@
  *
  * special case: "COPY A+B+C+D" means "append B, C and D files to the A file"
  * if A does not exist, then "append C and D to B", etc.
+ *
+ * with no destination and no '+', files are copied into the current directory
+ * (COPY A:\. , COPY A:\FILE.TXT).
  */
 
 struct copy_setup {
@@ -354,6 +357,7 @@ static enum cmd_result cmd_copy(struct cmd_funcparam *p) {
   struct DTA dta;
   char confirm = 0; /* 1 = ask before replacing an existing file */
   char y_set = 0;   /* command line had /Y or /-Y (overrides COPYCMD) */
+  char selfcopy = 0; /* source and destination are the same file */
 
   if (cmd_ishlp(p)) {
     nls_outputnl(38,0); /* "Copies one or more files to another location." */
@@ -466,6 +470,17 @@ static enum cmd_result cmd_copy(struct cmd_funcparam *p) {
     return(CMD_FAIL);
   }
 
+  /* No destination. A '+' appends to the first source file (COPY a+b,
+   * COPY *.txt+). Otherwise copy into the current directory
+   * (COPY A:\. , COPY A:\FILE.TXT, COPY .). */
+  if ((setup->dst[0] == 0) && (setup->src_count < 2) && (setup->lastitemwasplus == 0)) {
+    if (file_truename(".", setup->dst) != 0) {
+      nls_outputnl(0,8); /* "Invalid destination" */
+      return(CMD_FAIL);
+    }
+    setup->dstlen = path_appendbkslash_if_dir(setup->dst);
+  }
+
   /* command-line /Y or /-Y wins. otherwise COPYCMD, otherwise ask at the
    * prompt and stay quiet inside a batch file (MS-DOS 6.2). */
   if (y_set == 0) {
@@ -568,8 +583,8 @@ static enum cmd_result cmd_copy(struct cmd_funcparam *p) {
       /* compute full path/name of the file */
       sv_strcpy(setup->cursrc + pathendoffset, dta.fname);
 
-      /* if there was no destination, then YOU are the destination now!
-       * this handles situations like COPY a.txt+b.txt+c.txt */
+      /* concatenation with no destination: the first source file receives
+       * the other files (COPY a.txt+b.txt+c.txt, COPY *.txt+) */
       if (setup->dst[0] == 0) {
         sv_strcpy(setup->dst, setup->cursrc);
         setup->dstlen = sv_strlen(setup->dst);
@@ -590,6 +605,14 @@ static enum cmd_result cmd_copy(struct cmd_funcparam *p) {
         appendflag = 0;
       } else {
         appendflag = 1;
+      }
+
+      /* same file: DOS refuses. creating the destination would truncate it */
+      if ((appendflag == 0) && (imatch(setup->cursrc, setup->dst) != 0)) {
+        outputnl(setup->cursrc);
+        nls_outputnl(38,15); /* "File cannot be copied onto itself" */
+        selfcopy = 1;
+        break;
       }
 
       /* ask before replacing an existing file. appends and devices are not
@@ -625,6 +648,7 @@ static enum cmd_result cmd_copy(struct cmd_funcparam *p) {
       copiedcount_in++;
     } while (findnext(&dta) == 0);
 
+    if (selfcopy != 0) break;
   }
 
   ustoa(setup->databuf, copiedcount_out, 1, '0');
@@ -636,5 +660,6 @@ static enum cmd_result cmd_copy(struct cmd_funcparam *p) {
   /* free memory block if it is not the static BUFF */
   if (setup->databufseg_custom != 0) dos_freememseg(setup->databufseg_custom);
 
+  if (selfcopy != 0) return(CMD_FAIL);
   return(CMD_OK);
 }

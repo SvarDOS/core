@@ -286,6 +286,7 @@
 38.12:Öntanımlı sorar, toplu iş dosyası dışında. COPYCMD=/Y veya /-Y bunu değiştirir.
 38.13:Üzerine yaz % (Evet/Hayır/Tümü)?
 38.14:EHT
+38.15:Dosya kendi üzerine kopyalanamaz
 
 # TRUENAME
 39.0:Tam nitelikli bir yol veya dosya adı döndürür.

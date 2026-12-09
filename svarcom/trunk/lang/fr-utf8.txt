@@ -287,6 +287,7 @@
 38.12:Par défaut, COPY demande sauf en batch. COPYCMD=/Y ou /-Y change cela.
 38.13:Écraser % (Oui/Non/Tous)?
 38.14:ONT
+38.15:Impossible de copier le fichier sur lui-même
 
 # TRUENAME
 39.0:Retourne un chemin ou un nom de fichier pleinement qualifié.

@@ -287,6 +287,7 @@
 38.12:Domyślnie pyta, poza plikami wsadowymi. COPYCMD=/Y lub /-Y to zmienia.
 38.13:Nadpisać % (Tak/Nie/Wszystkie)?
 38.14:TNW
+38.15:Nie można skopiować pliku na siebie
 
 # TRUENAME
 39.0:Zwraca w pełni kwalifikowaną ścieżkę lub nazwę pliku.

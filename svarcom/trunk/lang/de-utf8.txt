@@ -288,6 +288,7 @@
 38.12:Vorgabe ist Rückfrage, außer in Stapeldateien. COPYCMD=/Y oder /-Y ändert dies.
 38.13:Überschreiben % (Ja/Nein/Alle)?
 38.14:JNA
+38.15:Datei kann nicht auf sich selbst kopiert werden
 
 # TRUENAME
 39.0:Gibt einen vollständig qualifizierten Pfad oder Dateinamen zurück.

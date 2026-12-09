@@ -272,6 +272,7 @@
 38.12:O padrão é perguntar, exceto em arquivo de lote. COPYCMD=/Y ou /-Y muda isso.
 38.13:Substituir % (Sim/Não/Todos)?
 38.14:SNT
+38.15:O arquivo não pode ser copiado sobre si mesmo
 
 # TRUENAME
 39.0:Returna um caminho ou nome de arquivo totalmente qualificado.

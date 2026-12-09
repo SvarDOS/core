@@ -289,6 +289,7 @@
 # 38.14 MUST be three UPPER-CASE letters: the Yes, No and All keys, in that order.
 38.13:Overwrite % (Yes/No/All)?
 38.14:YNA
+38.15:File cannot be copied onto itself
 
 # TRUENAME
 39.0:Returns a fully qualified path or filename.
