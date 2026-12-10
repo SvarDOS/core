@@ -206,7 +206,7 @@ USEDEFAULTCOMSPEC:
 ; prepare the exec param block
 mov ax, [PSP_ENVSEG]
 mov [EXEC_PARAM_REC], ax
-mov [EXEC_PARAM_REC+2], word CMDTAIL
+mov word [EXEC_PARAM_REC+2], CMDTAIL
 mov [EXEC_PARAM_REC+4], cs
 
 mov si, dx             ; preset si to command in case I will display it in the
